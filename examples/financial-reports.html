@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Reports - Template</title>
+  
+  <!-- CSS Imports -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/typography.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/color-utilities.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: white;
+      font-family: var(--font-family-ui);
+      overflow: hidden;
+    }
+
+    .layout-container {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Navigation Panel */
+    .nav-panel {
+      width: 240px;
+      background: white;
+      border-right: 1px solid rgba(0, 39, 77, 0.08);
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Content Panel */
+    .content-panel {
+      flex: 1;
+      background: white;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Content Header */
+    .content-header {
+      height: 60px;
+      padding: 12px 32px;
+      background: white;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      box-sizing: border-box;
+      border-bottom: 1px solid var(--neutral-100);
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--neutral-900);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    /* Content Body */
+    .content-body {
+      flex: 1;
+      background: var(--neutral-25);
+      overflow-y: auto;
+      padding: 24px 32px;
+    }
+
+    /* Report Controls */
+    .report-controls {
+      background: white;
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .date-range-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .date-range-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral-700);
+    }
+
+    .date-range-input {
+      padding: 8px 12px;
+      border: 1px solid var(--neutral-300);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      background: white;
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .metric-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .metric-title {
+      font-size: 14px;
+      color: var(--neutral-600);
+      font-weight: 500;
+    }
+
+    .metric-trend {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .metric-trend.positive {
+      background: var(--success-100);
+      color: var(--success-700);
+    }
+
+    .metric-trend.negative {
+      background: var(--critical-100);
+      color: var(--critical-700);
+    }
+
+    .metric-value {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--neutral-900);
+      margin-bottom: 4px;
+    }
+
+    .metric-change {
+      font-size: 12px;
+      color: var(--neutral-600);
+    }
+
+    /* Chart Section */
+    .chart-section {
+      background: white;
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .chart-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--neutral-900);
+    }
+
+    .chart-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chart-placeholder {
+      height: 300px;
+      background: var(--neutral-50);
+      border: 2px dashed var(--neutral-200);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neutral-500);
+      font-size: 14px;
+    }
+
+    /* Data Table */
+    .data-section {
+      background: white;
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .data-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--neutral-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .data-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--neutral-900);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th {
+      background: var(--neutral-50);
+      padding: 12px 24px;
+      text-align: left;
+      font-weight: 500;
+      color: var(--neutral-700);
+      border-bottom: 1px solid var(--neutral-200);
+      font-size: 14px;
+    }
+
+    .data-table td {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--neutral-100);
+      font-size: 14px;
+    }
+
+    .data-table tr:hover {
+      background: var(--neutral-25);
+    }
+
+    .amount {
+      font-weight: 500;
+      font-family: var(--font-family-mono);
+    }
+
+    .amount.positive {
+      color: var(--success-600);
+    }
+
+    .amount.negative {
+      color: var(--critical-600);
+    }
+
+    /* Navigation Styles */
+    .main-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 20px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--neutral-700);
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--neutral-50);
+      color: var(--neutral-900);
+    }
+
+    .nav-item.active {
+      background: var(--brand-50);
+      color: var(--brand-700);
+    }
+
+    .nav-item-icon {
+      width: 16px;
+      height: 16px;
+      margin-right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item-label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout-container">
+    <!-- Navigation Panel -->
+    <div class="nav-panel">
+      <div class="main-nav">
+        <a href="#" class="nav-item">
+          <div class="nav-item-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M3 16C1.61929 16 0.5 14.8807 0.5 13.5V5.54791C0.5 4.89162 0.821983 4.27709 1.36158 3.90352L6.48633 0.355616C6.82081 0.124056 7.21794 0 7.62475 0H8.37525C8.78206 0 9.17919 0.124056 9.51367 0.355615L14.6384 3.90352C15.178 4.27709 15.5 4.89162 15.5 5.54791V13.5C15.5 14.8807 14.3807 16 13 16H3ZM5 14.5H3C2.44772 14.5 2 14.0523 2 13.5V5.54791C2 5.38383 2.0805 5.2302 2.21539 5.13681L7.34015 1.5889C7.42377 1.53101 7.52305 1.5 7.62475 1.5H8.37525C8.47695 1.5 8.57623 1.53101 8.65985 1.5889L13.7846 5.13681C13.9195 5.2302 14 5.38383 14 5.54791V13.5C14 14.0523 13.5523 14.5 13 14.5H11V8C11 7.44772 10.5523 7 10 7H6C5.44772 7 5 7.44772 5 8V14.5ZM6.5 14.5H9.5V8.5H6.5V14.5Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="nav-item-label">Home</span>
+        </a>
+        
+        <a href="#" class="nav-item">
+          <div class="nav-item-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 14.4H13.5C13.7209 14.4 13.9 14.2209 13.9 14C13.9 12.1222 12.3778 10.6 10.5 10.6H5.5C3.62223 10.6 2.1 12.1222 2.1 14C2.1 14.2209 2.27909 14.4 2.5 14.4ZM2.5 16H13.5C14.6046 16 15.5 15.1046 15.5 14C15.5 11.2386 13.2614 9 10.5 9H5.5C2.73858 9 0.5 11.2386 0.5 14C0.5 15.1046 1.39543 16 2.5 16Z" fill="currentColor"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M8 6.4C9.32548 6.4 10.4 5.32548 10.4 4C10.4 2.67452 9.32548 1.6 8 1.6C6.67452 1.6 5.6 2.67452 5.6 4C5.6 5.32548 6.67452 6.4 8 6.4ZM8 8C10.2091 8 12 6.20914 12 4C12 1.79086 10.2091 0 8 0C5.79086 0 4 1.79086 4 4C4 6.20914 5.79086 8 8 8Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="nav-item-label">Account Groups</span>
+        </a>
+        
+        <a href="#" class="nav-item active">
+          <div class="nav-item-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M14 1.875C14 1.39175 13.6082 1 13.125 1C12.6418 1 12.25 1.39175 12.25 1.875V10.625C12.25 11.1082 12.6418 11.5 13.125 11.5C13.6082 11.5 14 11.1082 14 10.625V1.875Z" fill="currentColor"/>
+              <path d="M2.60073 1.875C2.60073 1.43317 2.24256 1.075 1.80073 1.075C1.3589 1.075 1.00073 1.43317 1.00073 1.875V13.2C1.00073 14.1941 1.80662 15 2.80073 15H14.6265C15.0683 15 15.4265 14.6418 15.4265 14.2C15.4265 13.7582 15.0683 13.4 14.6265 13.4H2.80073C2.69027 13.4 2.60073 13.3105 2.60073 13.2V1.875Z" fill="currentColor"/>
+              <path d="M9.125 3.5C9.60825 3.5 10 3.89175 10 4.375V10.625C10 11.1082 9.60825 11.5 9.125 11.5C8.64175 11.5 8.25 11.1082 8.25 10.625V4.375C8.25 3.89175 8.64175 3.5 9.125 3.5Z" fill="currentColor"/>
+              <path d="M6 6.875C6 6.39175 5.60825 6 5.125 6C4.64175 6 4.25 6.39175 4.25 6.875V10.625C4.25 11.1082 4.64175 11.5 5.125 11.5C5.60825 11.5 6 11.1082 6 10.625V6.875Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="nav-item-label">Financial Reports</span>
+        </a>
+        
+        <a href="#" class="nav-item">
+          <div class="nav-item-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M7.99996 10C9.10453 10 9.99996 9.10457 9.99996 8C9.99996 6.89543 9.10453 6 7.99996 6C6.89539 6 5.99996 6.89543 5.99996 8C5.99996 9.10457 6.89539 10 7.99996 10ZM7.99996 11.5C9.93295 11.5 11.5 9.933 11.5 8C11.5 6.067 9.93295 4.5 7.99996 4.5C6.06696 4.5 4.49996 6.067 4.49996 8C4.49996 9.933 6.06696 11.5 7.99996 11.5Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="nav-item-label">Settings</span>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Content Panel -->
+    <div class="content-panel">
+      <!-- Content Header -->
+      <div class="content-header">
+        <h1 class="page-title">Financial Reports</h1>
+        <div class="header-actions">
+          <button class="btn btn-secondary">Export PDF</button>
+          <button class="btn btn-secondary">Export CSV</button>
+          <button class="btn btn-primary">Schedule Report</button>
+        </div>
+      </div>
+      
+      <!-- Content Body -->
+      <div class="content-body">
+        <!-- Report Controls -->
+        <div class="report-controls">
+          <div class="date-range-picker">
+            <span class="date-range-label">Date Range:</span>
+            <input type="date" class="date-range-input" value="2024-01-01">
+            <span>to</span>
+            <input type="date" class="date-range-input" value="2024-01-31">
+          </div>
+          <select class="form-select">
+            <option>All Accounts</option>
+            <option>Acme Eats US</option>
+            <option>Beta Corp</option>
+          </select>
+          <select class="form-select">
+            <option>All Currencies</option>
+            <option>USD</option>
+            <option>EUR</option>
+            <option>GBP</option>
+          </select>
+          <button class="btn btn-primary">Apply Filters</button>
+        </div>
+        
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Total Revenue</span>
+              <span class="metric-trend positive">+12.5%</span>
+            </div>
+            <div class="metric-value">$2,847,392</div>
+            <div class="metric-change">vs. previous period</div>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Net Income</span>
+              <span class="metric-trend positive">+8.3%</span>
+            </div>
+            <div class="metric-value">$1,923,847</div>
+            <div class="metric-change">vs. previous period</div>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Processing Fees</span>
+              <span class="metric-trend negative">-2.1%</span>
+            </div>
+            <div class="metric-value">$84,293</div>
+            <div class="metric-change">vs. previous period</div>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Refunds</span>
+              <span class="metric-trend positive">-15.7%</span>
+            </div>
+            <div class="metric-value">$23,847</div>
+            <div class="metric-change">vs. previous period</div>
+          </div>
+        </div>
+        
+        <!-- Chart Section -->
+        <div class="chart-section">
+          <div class="chart-header">
+            <h3 class="chart-title">Revenue Trend</h3>
+            <div class="chart-controls">
+              <button class="btn btn-sm btn-ghost">Daily</button>
+              <button class="btn btn-sm btn-secondary">Weekly</button>
+              <button class="btn btn-sm btn-ghost">Monthly</button>
+            </div>
+          </div>
+          <div class="chart-placeholder">
+            📊 Chart visualization would go here
+            <br>
+            <small style="margin-top: 8px; opacity: 0.7;">Integrate with Chart.js, D3.js, or your preferred charting library</small>
+          </div>
+        </div>
+        
+        <!-- Data Table -->
+        <div class="data-section">
+          <div class="data-header">
+            <h3 class="data-title">Transaction Details</h3>
+            <button class="btn btn-sm btn-secondary">View All</button>
+          </div>
+          
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Transaction ID</th>
+                <th>Account</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Fee</th>
+                <th>Net</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Jan 31, 2024</td>
+                <td>txn_1234567890</td>
+                <td>Acme Eats US</td>
+                <td>Payment</td>
+                <td class="amount positive">+$1,250.00</td>
+                <td class="amount">$36.25</td>
+                <td class="amount positive">+$1,213.75</td>
+                <td><span class="badge badge-success">Completed</span></td>
+              </tr>
+              <tr>
+                <td>Jan 31, 2024</td>
+                <td>txn_0987654321</td>
+                <td>Beta Corp</td>
+                <td>Refund</td>
+                <td class="amount negative">-$89.99</td>
+                <td class="amount">$2.61</td>
+                <td class="amount negative">-$92.60</td>
+                <td><span class="badge badge-attention">Processing</span></td>
+              </tr>
+              <tr>
+                <td>Jan 30, 2024</td>
+                <td>txn_1122334455</td>
+                <td>Charlie Ltd</td>
+                <td>Payment</td>
+                <td class="amount positive">+$2,750.00</td>
+                <td class="amount">$79.75</td>
+                <td class="amount positive">+$2,670.25</td>
+                <td><span class="badge badge-success">Completed</span></td>
+              </tr>
+              <tr>
+                <td>Jan 30, 2024</td>
+                <td>txn_5566778899</td>
+                <td>Acme Eats US</td>
+                <td>Payment</td>
+                <td class="amount positive">+$456.78</td>
+                <td class="amount">$13.24</td>
+                <td class="amount positive">+$443.54</td>
+                <td><span class="badge badge-success">Completed</span></td>
+              </tr>
+              <tr>
+                <td>Jan 29, 2024</td>
+                <td>txn_9988776655</td>
+                <td>Beta Corp</td>
+                <td>Chargeback</td>
+                <td class="amount negative">-$199.99</td>
+                <td class="amount">$15.00</td>
+                <td class="amount negative">-$214.99</td>
+                <td><span class="badge badge-critical">Disputed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Date range functionality
+    const dateInputs = document.querySelectorAll('.date-range-input');
+    const applyButton = document.querySelector('.report-controls .btn-primary');
+    
+    applyButton.addEventListener('click', function() {
+      const startDate = dateInputs[0].value;
+      const endDate = dateInputs[1].value;
+      console.log(`Applying filters: ${startDate} to ${endDate}`);
+      // Here you would typically fetch new data based on the date range
+    });
+    
+    // Chart controls
+    const chartButtons = document.querySelectorAll('.chart-controls .btn');
+    chartButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        chartButtons.forEach(btn => btn.classList.remove('btn-secondary'));
+        chartButtons.forEach(btn => btn.classList.add('btn-ghost'));
+        this.classList.remove('btn-ghost');
+        this.classList.add('btn-secondary');
+      });
+    });
+    
+    console.log('📈 Financial Reports template ready!');
+  </script>
+</body>
+</html>
+

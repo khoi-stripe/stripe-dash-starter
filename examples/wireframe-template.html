@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe Template - Rapid Prototyping</title>
+  
+  <!-- CSS Imports -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/typography.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/wireframe.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+      font-family: var(--font-family-ui);
+      color: #666;
+    }
+
+    /* Wireframe-specific overrides */
+    .wireframe-layout {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Wireframe Sidebar */
+    .wireframe-sidebar {
+      width: 240px;
+      background: white;
+      border-right: 2px solid #ddd;
+      flex-shrink: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Wireframe Content */
+    .wireframe-content {
+      flex: 1;
+      background: white;
+      margin: 20px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wireframe-header {
+      height: 60px;
+      border-bottom: 2px solid #ddd;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .wireframe-body {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Wireframe Elements */
+    .wireframe-box {
+      border: 2px dashed #ccc;
+      background: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      position: relative;
+    }
+
+    .wireframe-box.solid {
+      border-style: solid;
+      background: #e9ecef;
+    }
+
+    .wireframe-box.small {
+      height: 40px;
+    }
+
+    .wireframe-box.medium {
+      height: 80px;
+    }
+
+    .wireframe-box.large {
+      height: 120px;
+    }
+
+    .wireframe-box.xl {
+      height: 200px;
+    }
+
+    /* Logo placeholder */
+    .wireframe-logo {
+      width: 120px;
+      height: 32px;
+      background: #6c757d;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Navigation items */
+    .wireframe-nav-item {
+      height: 36px;
+      background: #e9ecef;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .wireframe-nav-item:hover {
+      background: #dee2e6;
+    }
+
+    .wireframe-nav-item.active {
+      background: #6c757d;
+      color: white;
+    }
+
+    /* Button placeholders */
+    .wireframe-btn {
+      height: 36px;
+      background: #6c757d;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 0 16px;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wireframe-btn.primary {
+      background: #495057;
+    }
+
+    .wireframe-btn.secondary {
+      background: #adb5bd;
+      color: #495057;
+    }
+
+    /* Text placeholders */
+    .wireframe-text {
+      height: 16px;
+      background: #dee2e6;
+      border-radius: 2px;
+      margin: 4px 0;
+    }
+
+    .wireframe-text.title {
+      height: 24px;
+      background: #6c757d;
+      width: 60%;
+    }
+
+    .wireframe-text.subtitle {
+      height: 18px;
+      width: 40%;
+    }
+
+    .wireframe-text.short {
+      width: 30%;
+    }
+
+    .wireframe-text.medium {
+      width: 60%;
+    }
+
+    .wireframe-text.long {
+      width: 80%;
+    }
+
+    /* Grid layouts */
+    .wireframe-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .wireframe-grid.cols-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .wireframe-grid.cols-3 {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .wireframe-grid.cols-4 {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    /* Card placeholders */
+    .wireframe-card {
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
+      padding: 16px;
+      background: white;
+    }
+
+    .wireframe-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* Form elements */
+    .wireframe-input {
+      height: 36px;
+      border: 2px solid #dee2e6;
+      border-radius: 4px;
+      background: #f8f9fa;
+      margin: 8px 0;
+    }
+
+    .wireframe-label {
+      height: 16px;
+      width: 80px;
+      background: #adb5bd;
+      border-radius: 2px;
+      margin-bottom: 4px;
+    }
+
+    /* Table placeholder */
+    .wireframe-table {
+      border: 2px solid #dee2e6;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .wireframe-table-header {
+      height: 44px;
+      background: #e9ecef;
+      border-bottom: 2px solid #dee2e6;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .wireframe-table-row {
+      height: 48px;
+      border-bottom: 1px solid #dee2e6;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .wireframe-table-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .wireframe-layout {
+        flex-direction: column;
+      }
+      
+      .wireframe-sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 2px solid #ddd;
+      }
+      
+      .wireframe-content {
+        margin: 10px;
+      }
+      
+      .wireframe-grid.cols-4,
+      .wireframe-grid.cols-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .wireframe-grid.cols-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Annotation system */
+    .wireframe-annotation {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 20px;
+      height: 20px;
+      background: #dc3545;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: help;
+    }
+
+    .wireframe-notes {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
+      padding: 16px;
+      max-width: 300px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .wireframe-notes h4 {
+      margin: 0 0 8px 0;
+      color: #495057;
+      font-size: 14px;
+    }
+
+    .wireframe-notes ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="wireframe-layout">
+    <!-- Wireframe Sidebar -->
+    <div class="wireframe-sidebar">
+      <div class="wireframe-logo">LOGO</div>
+      
+      <div style="margin: 16px 0;">
+        <div class="wireframe-nav-item active">Dashboard</div>
+        <div class="wireframe-nav-item">Analytics</div>
+        <div class="wireframe-nav-item">Customers</div>
+        <div class="wireframe-nav-item">Products</div>
+        <div class="wireframe-nav-item">Orders</div>
+        <div class="wireframe-nav-item">Settings</div>
+      </div>
+      
+      <div style="margin-top: auto;">
+        <div class="wireframe-box small">User Profile</div>
+      </div>
+    </div>
+    
+    <!-- Wireframe Content -->
+    <div class="wireframe-content">
+      <!-- Header -->
+      <div class="wireframe-header">
+        <div class="wireframe-text title"></div>
+        <div style="margin-left: auto; display: flex; gap: 12px;">
+          <button class="wireframe-btn secondary">Export</button>
+          <button class="wireframe-btn primary">New Item</button>
+        </div>
+      </div>
+      
+      <!-- Body -->
+      <div class="wireframe-body">
+        <!-- Stats Grid -->
+        <div class="wireframe-grid cols-4">
+          <div class="wireframe-card">
+            <div class="wireframe-card-header">
+              <div class="wireframe-text short"></div>
+              <div class="wireframe-annotation">1</div>
+            </div>
+            <div class="wireframe-box medium">Metric Value</div>
+          </div>
+          
+          <div class="wireframe-card">
+            <div class="wireframe-card-header">
+              <div class="wireframe-text short"></div>
+              <div class="wireframe-annotation">2</div>
+            </div>
+            <div class="wireframe-box medium">Metric Value</div>
+          </div>
+          
+          <div class="wireframe-card">
+            <div class="wireframe-card-header">
+              <div class="wireframe-text short"></div>
+            </div>
+            <div class="wireframe-box medium">Metric Value</div>
+          </div>
+          
+          <div class="wireframe-card">
+            <div class="wireframe-card-header">
+              <div class="wireframe-text short"></div>
+            </div>
+            <div class="wireframe-box medium">Metric Value</div>
+          </div>
+        </div>
+        
+        <!-- Main Content Grid -->
+        <div class="wireframe-grid cols-2">
+          <!-- Chart Section -->
+          <div class="wireframe-card">
+            <div class="wireframe-card-header">
+              <div class="wireframe-text medium"></div>
+              <div class="wireframe-annotation">3</div>
+            </div>
+            <div class="wireframe-box xl">📊 Chart Area</div>
+          </div>
+          
+          <!-- Form Section -->
+          <div class="wireframe-card">
+            <div class="wireframe-card-header">
+              <div class="wireframe-text medium"></div>
+            </div>
+            <div>
+              <div class="wireframe-label"></div>
+              <div class="wireframe-input"></div>
+              
+              <div class="wireframe-label"></div>
+              <div class="wireframe-input"></div>
+              
+              <div class="wireframe-label"></div>
+              <div class="wireframe-input"></div>
+              
+              <div style="margin-top: 16px; display: flex; gap: 12px;">
+                <button class="wireframe-btn primary">Submit</button>
+                <button class="wireframe-btn secondary">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Data Table -->
+        <div class="wireframe-card">
+          <div class="wireframe-card-header">
+            <div class="wireframe-text medium"></div>
+            <div class="wireframe-annotation">4</div>
+          </div>
+          
+          <div class="wireframe-table">
+            <div class="wireframe-table-header">
+              <div class="wireframe-text short" style="margin: 0;"></div>
+            </div>
+            <div class="wireframe-table-row">
+              <div class="wireframe-text long" style="margin: 0;"></div>
+            </div>
+            <div class="wireframe-table-row">
+              <div class="wireframe-text medium" style="margin: 0;"></div>
+            </div>
+            <div class="wireframe-table-row">
+              <div class="wireframe-text long" style="margin: 0;"></div>
+            </div>
+            <div class="wireframe-table-row">
+              <div class="wireframe-text short" style="margin: 0;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Wireframe Notes -->
+  <div class="wireframe-notes">
+    <h4>📝 Wireframe Notes</h4>
+    <ul>
+      <li><strong>1:</strong> Key performance metrics</li>
+      <li><strong>2:</strong> Secondary metrics with trends</li>
+      <li><strong>3:</strong> Interactive data visualization</li>
+      <li><strong>4:</strong> Sortable data table with actions</li>
+    </ul>
+    <div style="margin-top: 12px; font-size: 11px; color: #999;">
+      Click annotations for details
+    </div>
+  </div>
+  
+  <script>
+    // Wireframe interactivity
+    const navItems = document.querySelectorAll('.wireframe-nav-item');
+    navItems.forEach(item => {
+      item.addEventListener('click', function() {
+        navItems.forEach(nav => nav.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+    
+    // Annotation tooltips
+    const annotations = document.querySelectorAll('.wireframe-annotation');
+    annotations.forEach((annotation, index) => {
+      annotation.addEventListener('click', function() {
+        const messages = [
+          'Key performance metrics: Display the most important business metrics prominently at the top of the dashboard.',
+          'Secondary metrics: Show supporting metrics with trend indicators and comparison data.',
+          'Interactive visualization: Include charts, graphs, or other visual representations of data that users can interact with.',
+          'Data table: Present detailed data in a sortable, filterable table format with action buttons.'
+        ];
+        alert(messages[index] || 'Wireframe annotation');
+      });
+    });
+    
+    // Toggle wireframe mode (for development)
+    let wireframeMode = true;
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'w' && e.ctrlKey) {
+        e.preventDefault();
+        wireframeMode = !wireframeMode;
+        document.body.style.filter = wireframeMode ? 'none' : 'grayscale(100%)';
+        console.log('Wireframe mode:', wireframeMode ? 'ON' : 'OFF');
+      }
+    });
+    
+    console.log('📐 Wireframe template ready! Press Ctrl+W to toggle wireframe mode.');
+  </script>
+</body>
+</html>
+

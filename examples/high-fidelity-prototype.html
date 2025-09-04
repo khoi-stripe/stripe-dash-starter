@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>High-Fidelity Prototype - Template</title>
+  
+  <!-- CSS Imports -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/typography.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/color-utilities.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  <link rel="stylesheet" href="../css/modal.css">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--neutral-25);
+      font-family: var(--font-family-ui);
+    }
+
+    .prototype-layout {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Enhanced Header */
+    .prototype-header {
+      background: white;
+      border-bottom: 1px solid var(--neutral-200);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--neutral-900);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--neutral-600);
+      font-size: 14px;
+    }
+
+    .breadcrumb-separator {
+      color: var(--neutral-400);
+    }
+
+    .breadcrumb-current {
+      color: var(--neutral-900);
+      font-weight: 500;
+    }
+
+    .header-center {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar {
+      position: relative;
+      width: 400px;
+      max-width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      border: 1px solid var(--neutral-300);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--neutral-50);
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand-500);
+      background: white;
+      box-shadow: 0 0 0 3px var(--brand-100);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--neutral-500);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .notification-btn {
+      position: relative;
+      padding: 8px;
+      border: none;
+      background: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--neutral-600);
+      transition: all 0.2s ease;
+    }
+
+    .notification-btn:hover {
+      background: var(--neutral-50);
+      color: var(--neutral-900);
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      background: var(--critical-500);
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .user-menu:hover {
+      background: var(--neutral-50);
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--brand-400), var(--brand-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral-900);
+    }
+
+    .user-role {
+      font-size: 12px;
+      color: var(--neutral-600);
+    }
+
+    /* Main Content */
+    .prototype-content {
+      flex: 1;
+      padding: 32px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Page Header */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+
+    .page-title-section {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--neutral-900);
+      margin: 0;
+    }
+
+    .page-subtitle {
+      color: var(--neutral-600);
+      font-size: 16px;
+    }
+
+    .page-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Enhanced Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .enhanced-card {
+      background: white;
+      border: 1px solid var(--neutral-200);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .enhanced-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--brand-500), var(--brand-400));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .enhanced-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .enhanced-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--neutral-900);
+    }
+
+    .card-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--brand-500);
+    }
+
+    .card-metric {
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--neutral-900);
+      margin-bottom: 8px;
+      font-family: var(--font-family-mono);
+    }
+
+    .card-change {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .card-change.positive {
+      color: var(--success-600);
+    }
+
+    .card-change.negative {
+      color: var(--critical-600);
+    }
+
+    .card-progress {
+      margin-top: 16px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--neutral-100);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-500), var(--brand-400));
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    /* Interactive Features */
+    .feature-showcase {
+      background: white;
+      border: 1px solid var(--neutral-200);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .feature-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .feature-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--neutral-900);
+      margin-bottom: 8px;
+    }
+
+    .feature-description {
+      color: var(--neutral-600);
+      font-size: 16px;
+    }
+
+    .interactive-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .demo-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral-700);
+    }
+
+    .demo-preview {
+      background: var(--neutral-50);
+      border: 2px dashed var(--neutral-200);
+      border-radius: 8px;
+      padding: 32px;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .preview-element {
+      width: 120px;
+      height: 80px;
+      background: var(--brand-500);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    /* Prototype States */
+    .state-indicator {
+      position: fixed;
+      top: 80px;
+      right: 24px;
+      background: white;
+      border: 1px solid var(--neutral-200);
+      border-radius: 8px;
+      padding: 12px 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .state-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--neutral-600);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .state-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brand-600);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .prototype-header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .header-center {
+        order: -1;
+        width: 100%;
+      }
+
+      .search-bar {
+        width: 100%;
+      }
+
+      .prototype-content {
+        padding: 16px;
+      }
+
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .interactive-demo {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .state-indicator {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="prototype-layout">
+    <!-- Enhanced Header -->
+    <header class="prototype-header">
+      <div class="header-left">
+        <div class="logo">
+          <div class="logo-icon">S</div>
+          <span>Stripe Dashboard</span>
+        </div>
+        <nav class="breadcrumb">
+          <span>Dashboard</span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current">Prototype</span>
+        </nav>
+      </div>
+      
+      <div class="header-center">
+        <div class="search-bar">
+          <svg class="search-icon" viewBox="0 0 16 16" fill="none">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 7C11.5 9.48528 9.48528 11.5 7 11.5C4.51472 11.5 2.5 9.48528 2.5 7C2.5 4.51472 4.51472 2.5 7 2.5C9.48528 2.5 11.5 4.51472 11.5 7ZM10.7803 11.8447C9.68539 12.5829 8.39541 13 7 13C3.68629 13 1 10.3137 1 7C1 3.68629 3.68629 1 7 1C10.3137 1 13 3.68629 13 7C13 8.39541 12.5829 9.68539 11.8447 10.7803L14.7803 13.7197C15.0732 14.0126 15.0732 14.4874 14.7803 14.7803C14.4874 15.0732 14.0126 15.0732 13.7197 14.7803L10.7803 11.8447Z" fill="currentColor"/>
+          </svg>
+          <input type="text" class="search-input" placeholder="Search anything...">
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <button class="notification-btn">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C7.79086 2 6 3.79086 6 6V8.58579L4.70711 9.87868C4.31658 10.2692 4.31658 10.9024 4.70711 11.2929C5.09763 11.6834 5.73079 11.6834 6.12132 11.2929L7 10.4142V6C7 4.34315 8.34315 3 10 3C11.6569 3 13 4.34315 13 6V10.4142L13.8787 11.2929C14.2692 11.6834 14.9024 11.6834 15.2929 11.2929C15.6834 10.9024 15.6834 10.2692 15.2929 9.87868L14 8.58579V6C14 3.79086 12.2091 2 10 2ZM8.5 14C8.5 13.4477 8.94772 13 9.5 13H10.5C11.0523 13 11.5 13.4477 11.5 14C11.5 14.5523 11.0523 15 10.5 15H9.5C8.94772 15 8.5 14.5523 8.5 14Z" fill="currentColor"/>
+          </svg>
+          <div class="notification-badge"></div>
+        </button>
+        
+        <div class="user-menu">
+          <div class="user-avatar">JS</div>
+          <div class="user-info">
+            <div class="user-name">John Smith</div>
+            <div class="user-role">Product Manager</div>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- State Indicator -->
+    <div class="state-indicator">
+      <div class="state-title">Prototype Mode</div>
+      <div class="state-value">High Fidelity</div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="prototype-content">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="page-title-section">
+          <h1 class="page-title">High-Fidelity Prototype</h1>
+          <p class="page-subtitle">Interactive prototype with polished design and realistic interactions</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary">Share Prototype</button>
+          <button class="btn btn-secondary">Export Assets</button>
+          <button class="btn btn-primary">Present Mode</button>
+        </div>
+      </div>
+
+      <!-- Enhanced Cards -->
+      <div class="cards-grid">
+        <div class="enhanced-card">
+          <div class="card-header">
+            <h3 class="card-title">Revenue Growth</h3>
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M3 17L9 11L13 15L21 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 7H21V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card-metric">$847,392</div>
+          <div class="card-change positive">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 3L13 8H10V13H6V8H3L8 3Z" fill="currentColor"/>
+            </svg>
+            +24.5% from last quarter
+          </div>
+          <div class="card-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 75%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="enhanced-card">
+          <div class="card-header">
+            <h3 class="card-title">Active Customers</h3>
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card-metric">24,847</div>
+          <div class="card-change positive">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 3L13 8H10V13H6V8H3L8 3Z" fill="currentColor"/>
+            </svg>
+            +12.3% from last month
+          </div>
+          <div class="card-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 60%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="enhanced-card">
+          <div class="card-header">
+            <h3 class="card-title">Conversion Rate</h3>
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 12L10.5 14.5L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card-metric">4.32%</div>
+          <div class="card-change negative">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 13L3 8H6V3H10V8H13L8 13Z" fill="currentColor"/>
+            </svg>
+            -1.2% from last month
+          </div>
+          <div class="card-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 43%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Feature Showcase -->
+      <div class="feature-showcase">
+        <div class="feature-header">
+          <h2 class="feature-title">Interactive Prototype Features</h2>
+          <p class="feature-description">Explore the interactive elements and realistic behaviors of this high-fidelity prototype</p>
+        </div>
+
+        <div class="interactive-demo">
+          <div class="demo-controls">
+            <div class="control-group">
+              <label class="control-label">Theme</label>
+              <select class="form-select" id="themeSelect">
+                <option value="light">Light Mode</option>
+                <option value="dark">Dark Mode</option>
+                <option value="auto">Auto</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Animation Speed</label>
+              <input type="range" class="form-range" id="animationSpeed" min="0.5" max="2" step="0.1" value="1">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Component Size</label>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-ghost" data-size="small">Small</button>
+                <button class="btn btn-sm btn-secondary" data-size="medium">Medium</button>
+                <button class="btn btn-sm btn-ghost" data-size="large">Large</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Interactive States</label>
+              <div class="form-group">
+                <label class="form-checkbox">
+                  <input type="checkbox" checked>
+                  <span class="checkmark"></span>
+                  Hover Effects
+                </label>
+                <label class="form-checkbox">
+                  <input type="checkbox" checked>
+                  <span class="checkmark"></span>
+                  Loading States
+                </label>
+                <label class="form-checkbox">
+                  <input type="checkbox">
+                  <span class="checkmark"></span>
+                  Error States
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-preview">
+            <div class="preview-element" id="previewElement">
+              Interactive Element
+            </div>
+            <p style="color: var(--neutral-600); margin: 0;">
+              Adjust the controls to see real-time changes
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Theme selector
+    const themeSelect = document.getElementById('themeSelect');
+    themeSelect.addEventListener('change', function() {
+      document.body.setAttribute('data-theme', this.value);
+      console.log('Theme changed to:', this.value);
+    });
+
+    // Animation speed control
+    const animationSpeed = document.getElementById('animationSpeed');
+    const previewElement = document.getElementById('previewElement');
+    
+    animationSpeed.addEventListener('input', function() {
+      const speed = this.value;
+      previewElement.style.transitionDuration = `${1/speed}s`;
+      console.log('Animation speed:', speed);
+    });
+
+    // Size controls
+    const sizeButtons = document.querySelectorAll('[data-size]');
+    sizeButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        sizeButtons.forEach(btn => {
+          btn.classList.remove('btn-secondary');
+          btn.classList.add('btn-ghost');
+        });
+        this.classList.remove('btn-ghost');
+        this.classList.add('btn-secondary');
+        
+        const size = this.getAttribute('data-size');
+        previewElement.className = `preview-element ${size}`;
+        
+        switch(size) {
+          case 'small':
+            previewElement.style.transform = 'scale(0.8)';
+            break;
+          case 'large':
+            previewElement.style.transform = 'scale(1.2)';
+            break;
+          default:
+            previewElement.style.transform = 'scale(1)';
+        }
+        
+        console.log('Size changed to:', size);
+      });
+    });
+
+    // Interactive states
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const label = this.closest('label').textContent.trim();
+        console.log(`${label}: ${this.checked ? 'enabled' : 'disabled'}`);
+        
+        if (label === 'Hover Effects' && this.checked) {
+          previewElement.addEventListener('mouseenter', function() {
+            this.style.backgroundColor = 'var(--brand-600)';
+          });
+          previewElement.addEventListener('mouseleave', function() {
+            this.style.backgroundColor = 'var(--brand-500)';
+          });
+        }
+      });
+    });
+
+    // Search functionality
+    const searchInput = document.querySelector('.search-input');
+    searchInput.addEventListener('input', function(e) {
+      console.log('Searching for:', e.target.value);
+      // Simulate search results
+      if (e.target.value.length > 2) {
+        // Show search suggestions (in a real app)
+      }
+    });
+
+    // User menu interaction
+    const userMenu = document.querySelector('.user-menu');
+    userMenu.addEventListener('click', function() {
+      console.log('User menu clicked');
+      // In a real prototype, this would show a dropdown menu
+    });
+
+    // Notification button
+    const notificationBtn = document.querySelector('.notification-btn');
+    notificationBtn.addEventListener('click', function() {
+      console.log('Notifications clicked');
+      // In a real prototype, this would show notifications panel
+    });
+
+    // Progress bar animations
+    const progressBars = document.querySelectorAll('.progress-fill');
+    progressBars.forEach(bar => {
+      const width = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => {
+        bar.style.width = width;
+      }, 500);
+    });
+
+    console.log('✨ High-Fidelity Prototype ready! All interactions are functional.');
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Components Example - Stripe Dashboard Starter</title>
+  
+  <!-- CSS Imports -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+</head>
+<body>
+  <div class="container" style="max-width: 800px; margin: var(--space-xl) auto; padding: var(--space-lg);">
+    <div class="mb-lg">
+      <h1>Form Components Example</h1>
+      <p class="text-muted">Comprehensive form components with validation states and different sizes.</p>
+    </div>
+
+    <!-- Basic Form -->
+    <div class="card mb-lg">
+      <div class="card-header">
+        <h2 class="card-title">Basic Form Elements</h2>
+        <p class="card-description">Standard form inputs with labels and help text</p>
+      </div>
+      
+      <form>
+        <div class="form-group">
+          <label for="company-name" class="form-label">Company Name</label>
+          <input type="text" id="company-name" class="form-input" placeholder="Enter company name">
+          <div class="form-help">This will be displayed on your invoices</div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="user@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="country" class="form-label">Country</label>
+          <select id="country" class="form-select">
+            <option value="">Select a country</option>
+            <option value="us">United States</option>
+            <option value="ca">Canada</option>
+            <option value="uk">United Kingdom</option>
+            <option value="de">Germany</option>
+            <option value="fr">France</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" class="form-textarea" placeholder="Tell us about your business..."></textarea>
+        </div>
+
+        <div class="flex gap-md">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Input Sizes -->
+    <div class="card mb-lg">
+      <div class="card-header">
+        <h2 class="card-title">Input Sizes</h2>
+        <p class="card-description">Different input sizes for various use cases</p>
+      </div>
+      
+      <form>
+        <div class="form-group">
+          <label for="small-input" class="form-label">Small Input</label>
+          <input type="text" id="small-input" class="form-input small" placeholder="Small input">
+        </div>
+
+        <div class="form-group">
+          <label for="medium-input" class="form-label">Medium Input (Default)</label>
+          <input type="text" id="medium-input" class="form-input" placeholder="Medium input">
+        </div>
+
+        <div class="form-group">
+          <label for="large-input" class="form-label">Large Input</label>
+          <input type="text" id="large-input" class="form-input large" placeholder="Large input">
+        </div>
+
+        <div class="form-group">
+          <label for="small-select" class="form-label">Small Select</label>
+          <select id="small-select" class="form-select small">
+            <option>Small select</option>
+            <option>Option 1</option>
+            <option>Option 2</option>
+          </select>
+        </div>
+      </form>
+    </div>
+
+    <!-- Form States -->
+    <div class="card mb-lg">
+      <div class="card-header">
+        <h2 class="card-title">Form States</h2>
+        <p class="card-description">Error states and validation feedback</p>
+      </div>
+      
+      <form>
+        <div class="form-group">
+          <label for="error-input" class="form-label">Input with Error</label>
+          <input type="text" id="error-input" class="form-input error" value="invalid@email">
+          <div class="form-error">Please enter a valid email address</div>
+        </div>
+
+        <div class="form-group">
+          <label for="disabled-input" class="form-label">Disabled Input</label>
+          <input type="text" id="disabled-input" class="form-input" value="This field is disabled" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="error-select" class="form-label">Select with Error</label>
+          <select id="error-select" class="form-select error">
+            <option value="">Please select an option</option>
+            <option value="1">Option 1</option>
+            <option value="2">Option 2</option>
+          </select>
+          <div class="form-error">This field is required</div>
+        </div>
+
+        <div class="form-group">
+          <label for="error-textarea" class="form-label">Textarea with Error</label>
+          <textarea id="error-textarea" class="form-textarea error" placeholder="Enter description"></textarea>
+          <div class="form-error">Description must be at least 10 characters</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Search Components -->
+    <div class="card mb-lg">
+      <div class="card-header">
+        <h2 class="card-title">Search Components</h2>
+        <p class="card-description">Search inputs with icons and different styles</p>
+      </div>
+      
+      <div class="form-section">
+        <label class="form-label">Dashboard Search</label>
+        <div class="search-container">
+          <div class="search-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M10.5788 11.8163C9.57969 12.5599 8.34124 13 7 13C3.68629 13 1 10.3137 1 7C1 3.68629 3.68629 1 7 1C10.3137 1 13 3.68629 13 7C13 8.34124 12.5599 9.57969 11.8163 10.5788L15.2437 14.0063C15.5854 14.348 15.5854 14.902 15.2437 15.2437C14.902 15.5854 14.348 15.5854 14.0063 15.2437L10.5788 11.8163ZM11.25 7C11.25 9.34721 9.34721 11.25 7 11.25C4.65279 11.25 2.75 9.34721 2.75 7C2.75 4.65279 4.65279 2.75 7 2.75C9.34721 2.75 11.25 4.65279 11.25 7Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <input type="text" class="search-input" placeholder="Search transactions, customers, products...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Button Variants -->
+    <div class="card mb-lg">
+      <div class="card-header">
+        <h2 class="card-title">Button Variants</h2>
+        <p class="card-description">Different button styles and sizes</p>
+      </div>
+      
+      <div class="form-section">
+        <h3>Button Styles</h3>
+        <div class="flex gap-md flex-wrap">
+          <button class="btn btn-primary">Primary Button</button>
+          <button class="btn btn-secondary">Secondary Button</button>
+          <button class="btn btn-ghost">Ghost Button</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Button Sizes</h3>
+        <div class="flex gap-md items-center flex-wrap">
+          <button class="btn btn-primary btn-sm">Small</button>
+          <button class="btn btn-primary">Default</button>
+          <button class="btn btn-primary btn-lg">Large</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Buttons with Icons</h3>
+        <div class="flex gap-md flex-wrap">
+          <button class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Add New
+          </button>
+          <button class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M14 2L8 8L2 14M2 2L8 8L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Badge Components</h2>
+        <p class="card-description">Status indicators and labels</p>
+      </div>
+      
+      <div class="form-section">
+        <h3>Badge Variants</h3>
+        <div class="flex gap-md items-center flex-wrap">
+          <span class="badge">Default</span>
+          <span class="badge badge-primary">Primary</span>
+          <span class="badge badge-success">Success</span>
+          <span class="badge badge-warning">Warning</span>
+          <span class="badge badge-error">Error</span>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Status Dots</h3>
+        <div class="flex gap-lg items-center flex-wrap">
+          <div class="flex items-center gap-xs">
+            <span class="status-dot"></span>
+            <span class="text-sm">Default</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="status-dot success"></span>
+            <span class="text-sm">Active</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="status-dot warning"></span>
+            <span class="text-sm">Pending</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="status-dot error"></span>
+            <span class="text-sm">Error</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Back -->
+    <div class="mt-xl pt-lg border-t">
+      <a href="../home.html" class="btn btn-secondary">← Back to Main Demo</a>
+    </div>
+  </div>
+
+  <script>
+    // Simple form validation demo
+    document.addEventListener('DOMContentLoaded', function() {
+      const forms = document.querySelectorAll('form');
+      
+      forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Simple demo validation
+          const inputs = form.querySelectorAll('.form-input, .form-select, .form-textarea');
+          let isValid = true;
+          
+          inputs.forEach(input => {
+            const errorDiv = input.parentNode.querySelector('.form-error');
+            
+            if (input.hasAttribute('required') && !input.value.trim()) {
+              input.classList.add('error');
+              if (errorDiv) {
+                errorDiv.textContent = 'This field is required';
+              }
+              isValid = false;
+            } else {
+              input.classList.remove('error');
+              if (errorDiv) {
+                errorDiv.textContent = '';
+              }
+            }
+          });
+          
+          if (isValid) {
+            alert('Form submitted successfully! (This is just a demo)');
+          }
+        });
+      });
+      
+      // Remove error state on input
+      document.addEventListener('input', function(e) {
+        if (e.target.matches('.form-input, .form-select, .form-textarea')) {
+          e.target.classList.remove('error');
+          const errorDiv = e.target.parentNode.querySelector('.form-error');
+          if (errorDiv) {
+            errorDiv.textContent = '';
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

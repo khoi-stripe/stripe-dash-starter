@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Template & Components - Stripe Dashboard Starter</title>
+  
+  <!-- CSS Imports -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/color-utilities.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--neutral-25);
+      font-family: var(--font-family-ui);
+    }
+
+    .showcase-layout {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .showcase-header {
+      background: white;
+      border-bottom: 1px solid var(--neutral-200);
+      padding: 24px 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--neutral-900);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 24px;
+      margin-left: 32px;
+    }
+
+    .nav-link {
+      color: var(--neutral-600);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--brand-600);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Main Content */
+    .showcase-content {
+      flex: 1;
+      padding: 48px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+
+
+    /* Sections */
+    .templates-section,
+    .components-section {
+      margin-bottom: 64px;
+    }
+    
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--neutral-900);
+      margin-bottom: 16px;
+    }
+    
+    .section-description {
+      color: var(--neutral-600);
+      font-size: 18px;
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+
+
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 32px;
+    }
+
+    .template-card {
+      background: white;
+      border: 1px solid var(--neutral-200);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .template-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+      border-color: var(--brand-200);
+    }
+
+
+    .template-content {
+      padding: 24px;
+    }
+
+    .template-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--neutral-900);
+      margin-bottom: 16px;
+    }
+
+    .template-description {
+      color: var(--neutral-600);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+
+    .template-actions {
+      margin-top: 20px;
+    }
+
+    .action-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .action-btn.primary {
+      background: var(--brand-600);
+      color: white;
+    }
+
+    .action-btn.primary:hover {
+      background: var(--brand-700);
+    }
+
+
+    /* Component Demo Styles */
+    .showcase-section {
+      background: white;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .showcase-title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--neutral-900);
+    }
+    
+    .showcase-description {
+      color: var(--neutral-600);
+      margin-bottom: 24px;
+    }
+    
+    .component-demo {
+      border: 1px solid var(--neutral-100);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+      background: var(--neutral-25);
+    }
+    
+    .demo-title {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      color: var(--neutral-800);
+    }
+    
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    
+    .color-swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 6px;
+      background: white;
+      border: 1px solid var(--neutral-100);
+    }
+    
+    .color-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .color-scale {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 2px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .scale-swatch {
+      height: 60px;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      padding: 8px;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    
+    .scale-swatch:hover {
+      transform: scale(1.05);
+      z-index: 10;
+    }
+    
+    .scale-label {
+      font-family: var(--font-family-mono, monospace);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .color-swatch-single {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid var(--neutral-200);
+      width: fit-content;
+    }
+    
+    .typography-example {
+      padding: 16px;
+      border: 1px solid var(--neutral-100);
+      border-radius: 8px;
+      background: white;
+      margin-bottom: 12px;
+    }
+    
+    .example-meta {
+      font-family: var(--font-family-mono, monospace);
+      font-size: 12px;
+      color: var(--neutral-600);
+      margin-top: 8px;
+      padding: 6px 8px;
+      background: var(--neutral-50);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    
+    .example-meta:hover {
+      background: var(--neutral-100);
+    }
+    
+    .utilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    
+    /* Refined Button Styles */
+    .btn-refined {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    
+    /* Button Sizes */
+    .btn-refined-small {
+      height: 24px;
+      min-height: 24px;
+      padding: 4px 8px;
+      gap: 4px;
+      font-size: 12px;
+    }
+    
+    .btn-refined-medium {
+      height: 28px;
+      min-height: 28px;
+      padding: 4px 8px;
+      gap: 6px;
+      font-size: 14px;
+    }
+    
+    .btn-refined-large {
+      height: 40px;
+      min-height: 40px;
+      padding: 8px 16px;
+      gap: 8px;
+      font-size: 16px;
+    }
+    
+    /* Button Variants */
+    .btn-refined-primary {
+      border-radius: var(--Border-radius-action, 6px);
+      border: 1px solid var(--border-action-primary-default, #675DFF);
+      background: var(--background-action-primary-default, #675DFF);
+      color: white;
+    }
+    
+    .btn-refined-primary:hover {
+      background: var(--background-action-primary-hover, #5A4FE6);
+      border-color: var(--border-action-primary-hover, #5A4FE6);
+    }
+    
+    .btn-refined-secondary {
+      border-radius: var(--Border-radius-action, 6px);
+      border: 1px solid var(--border-action-secondary-default, #D8DEE4);
+      background: var(--background-action-secondary-default, #FFF);
+      color: var(--neutral-900);
+    }
+    
+    .btn-refined-secondary:hover {
+      background: var(--background-action-secondary-hover, #F5F7FA);
+      border-color: var(--border-action-secondary-hover, #C7CDD3);
+    }
+    
+    .btn-refined-destructive {
+      border-radius: var(--Border-radius-action, 6px);
+      border: 1px solid var(--border-action-destructive-default, #E61947);
+      background: var(--background-action-destructive-default, #E61947);
+      color: white;
+    }
+    
+    .btn-refined-destructive:hover {
+      background: var(--background-action-destructive-hover, #D1153E);
+      border-color: var(--border-action-destructive-hover, #D1153E);
+    }
+    
+    /* Disabled State */
+    .btn-refined:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .btn-refined:disabled:hover {
+      background: var(--background-action-primary-default, #675DFF);
+      border-color: var(--border-action-primary-default, #675DFF);
+    }
+    
+    .btn-refined-secondary:disabled:hover {
+      background: var(--background-action-secondary-default, #FFF);
+      border-color: var(--border-action-secondary-default, #D8DEE4);
+    }
+    
+    .btn-refined-destructive:disabled:hover {
+      background: var(--background-action-destructive-default, #E61947);
+      border-color: var(--border-action-destructive-default, #E61947);
+    }
+    
+    /* Button Demo Layout */
+    .button-sizes-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .button-size-example {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .button-variants-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .button-variant-example {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .showcase-header {
+        padding: 16px 20px;
+      }
+
+      .header-content {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .header-nav {
+        margin-left: 0;
+        justify-content: center;
+      }
+
+      .showcase-content {
+        padding: 32px 20px;
+      }
+
+      .templates-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .demo-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <div class="showcase-layout">
+    <!-- Header -->
+    <header class="showcase-header">
+      <div class="header-content">
+        <div class="header-left">
+          <div class="logo">
+            <div class="logo-icon">S</div>
+            <span>Stripe Dashboard Starter</span>
+          </div>
+          <nav class="header-nav">
+            <a href="#templates" class="nav-link active">Page Template</a>
+            <a href="#components" class="nav-link">Components</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="showcase-content">
+      <!-- Page Template Section -->
+      <section id="templates" class="templates-section">
+        <h2 class="section-title">Page Template</h2>
+        <p class="section-description">Ready-to-use dashboard template for rapid development</p>
+
+        <div class="templates-grid">
+          <!-- Main Dashboard Template -->
+          <div class="template-card">
+            <div class="template-content">
+              <h3 class="template-title">Dashboard Template</h3>
+              <p class="template-description">
+                Complete dashboard template with navigation, account switcher, search, and layout structure. Use this as the foundation for all new pages.
+              </p>
+              <div class="template-actions">
+                <a href="page-template.html" class="action-btn primary" target="_blank">View Template</a>
+              </div>
+            </div>
+          </div>
+
+
+
+            </div>
+      </section>
+      
+      <!-- Components Section -->
+      <section id="components" class="components-section">
+        <h2 class="section-title">Components</h2>
+        <p class="section-description">Complete component library and design system for building dashboard interfaces</p>
+        
+        <!-- Typography Section -->
+        <div class="showcase-section">
+          <h3 class="showcase-title">Typography</h3>
+          <p class="showcase-description">Complete typography system with semantic classes for consistent text styling</p>
+          
+          <!-- Display Styles -->
+          <div class="component-demo">
+            <div class="demo-title">Display Styles</div>
+            <div class="typography-example">
+              <div class="text-display-xlarge">Display XLarge</div>
+              <div class="example-meta">.text-display-xlarge • 56px / 64px • Bold</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-display-large">Display Large</div>
+              <div class="example-meta">.text-display-large • 48px / 56px • Bold</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-display-medium">Display Medium</div>
+              <div class="example-meta">.text-display-medium • 40px / 48px • Regular</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-display-small">Display Small</div>
+              <div class="example-meta">.text-display-small • 32px / 40px • Regular</div>
+            </div>
+          </div>
+          
+          <!-- Heading Styles -->
+          <div class="component-demo">
+            <div class="demo-title">Heading Styles</div>
+            <div class="typography-example">
+              <div class="text-heading-xlarge">Heading XLarge</div>
+              <div class="example-meta">.text-heading-xlarge • 28px / 36px • Bold</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-heading-large">Heading Large</div>
+              <div class="example-meta">.text-heading-large • 24px / 32px • Bold</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-heading-medium">Heading Medium</div>
+              <div class="example-meta">.text-heading-medium • 20px / 28px • Bold</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-heading-small">Heading Small</div>
+              <div class="example-meta">.text-heading-small • 16px / 24px • Bold</div>
+            </div>
+          </div>
+          
+          <!-- Body Text Styles -->
+          <div class="component-demo">
+            <div class="demo-title">Body Text Styles</div>
+            <div class="typography-example">
+              <div class="text-body-large">This is body large text for important content that needs more presence.</div>
+              <div class="example-meta">.text-body-large • 18px / 28px • Regular</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-body-large-emphasized">This is emphasized body large text for highlighted content.</div>
+              <div class="example-meta">.text-body-large-emphasized • 18px / 28px • Semibold</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-body-medium">This is the standard body text size used for most content and paragraphs.</div>
+              <div class="example-meta">.text-body-medium • 16px / 24px • Regular</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-body-medium-emphasized">This is emphasized body text for when you need to highlight important information.</div>
+              <div class="example-meta">.text-body-medium-emphasized • 16px / 24px • Semibold</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-body-small">This is small body text for secondary information and less important content.</div>
+              <div class="example-meta">.text-body-small • 14px / 20px • Regular</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-body-small-emphasized">This is small emphasized text for secondary but important information.</div>
+              <div class="example-meta">.text-body-small-emphasized • 14px / 20px • Semibold</div>
+            </div>
+          </div>
+          
+          <!-- Label Styles -->
+          <div class="component-demo">
+            <div class="demo-title">Label Styles</div>
+            <div class="typography-example">
+              <div class="text-label-large">Label Large</div>
+              <div class="example-meta">.text-label-large • 16px / 24px • Regular</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-label-large-emphasized">Label Large Emphasized</div>
+              <div class="example-meta">.text-label-large-emphasized • 16px / 24px • Semibold</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-label-medium">Label Medium</div>
+              <div class="example-meta">.text-label-medium • 14px / 20px • Regular</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-label-medium-emphasized">Label Medium Emphasized</div>
+              <div class="example-meta">.text-label-medium-emphasized • 14px / 20px • Semibold</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-label-small">Label Small</div>
+              <div class="example-meta">.text-label-small • 12px / 16px • Regular</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-label-small-emphasized">Label Small Emphasized</div>
+              <div class="example-meta">.text-label-small-emphasized • 12px / 16px • Semibold</div>
+            </div>
+        </div>
+        
+          <!-- Code Styles -->
+          <div class="component-demo">
+            <div class="demo-title">Code Styles</div>
+            <div class="typography-example">
+              <div class="text-code-large">const message = "Hello, World!";</div>
+              <div class="example-meta">.text-code-large • 16px / 24px • Regular • Monospace</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-code-large-emphasized">function calculateTotal() {</div>
+              <div class="example-meta">.text-code-large-emphasized • 16px / 24px • Semibold • Monospace</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-code-medium">npm install package-name</div>
+              <div class="example-meta">.text-code-medium • 14px / 20px • Regular • Monospace</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-code-medium-emphasized">git commit -m "Update"</div>
+              <div class="example-meta">.text-code-medium-emphasized • 14px / 20px • Semibold • Monospace</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-code-small">api.get('/users')</div>
+              <div class="example-meta">.text-code-small • 12px / 16px • Regular • Monospace</div>
+            </div>
+            <div class="typography-example">
+              <div class="text-code-small-emphasized">var result = true;</div>
+              <div class="example-meta">.text-code-small-emphasized • 12px / 16px • Semibold • Monospace</div>
+            </div>
+          </div>
+          
+          <!-- Text Utilities -->
+          <div class="component-demo">
+            <div class="demo-title">Text Utilities</div>
+            <div class="utilities-grid">
+              <div class="typography-example">
+                <div class="text-body-medium text-subdued">Subdued Text</div>
+                <div class="example-meta">.text-subdued • opacity: 0.7</div>
+            </div>
+              <div class="typography-example">
+                <div class="text-body-medium text-muted">Muted Text</div>
+                <div class="example-meta">.text-muted • opacity: 0.6</div>
+            </div>
+              <div class="typography-example">
+                <div class="text-body-medium text-disabled">Disabled Text</div>
+                <div class="example-meta">.text-disabled • opacity: 0.4</div>
+              </div>
+              <div class="typography-example">
+                <div class="text-body-medium text-underline">Underlined Text</div>
+                <div class="example-meta">.text-underline</div>
+              </div>
+              <div class="typography-example">
+                <div class="text-body-medium text-uppercase">uppercase text</div>
+                <div class="example-meta">.text-uppercase</div>
+              </div>
+              <div class="typography-example">
+                <div class="text-body-medium text-capitalize">capitalize text</div>
+                <div class="example-meta">.text-capitalize</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Colors Section -->
+        <div class="showcase-section">
+          <h3 class="showcase-title">Color System</h3>
+          <p class="showcase-description">Comprehensive color palette with semantic meanings</p>
+          
+          <!-- Neutral Colors -->
+          <div class="component-demo">
+            <div class="demo-title">Neutral Scale (25-900)</div>
+            <div class="color-scale">
+              <div class="scale-swatch" style="background-color: var(--neutral-25); color: var(--neutral-900);">
+                <span class="scale-label">25</span>
+            </div>
+              <div class="scale-swatch" style="background-color: var(--neutral-50); color: var(--neutral-900);">
+                <span class="scale-label">50</span>
+            </div>
+              <div class="scale-swatch" style="background-color: var(--neutral-100); color: var(--neutral-900);">
+                <span class="scale-label">100</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--neutral-200); color: var(--neutral-900);">
+                <span class="scale-label">200</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--neutral-300); color: var(--neutral-900);">
+                <span class="scale-label">300</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--neutral-400);">
+                <span class="scale-label">400</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--neutral-500);">
+                <span class="scale-label">500</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--neutral-600);">
+                <span class="scale-label">600</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--neutral-700);">
+                <span class="scale-label">700</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--neutral-800);">
+                <span class="scale-label">800</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--neutral-900);">
+                <span class="scale-label">900</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Colors -->
+          <div class="component-demo">
+            <div class="demo-title">Brand Scale (25-900)</div>
+            <div class="color-scale">
+              <div class="scale-swatch" style="background-color: var(--brand-25); color: var(--brand-900);">
+                <span class="scale-label">25</span>
+            </div>
+              <div class="scale-swatch" style="background-color: var(--brand-50); color: var(--brand-900);">
+                <span class="scale-label">50</span>
+            </div>
+              <div class="scale-swatch" style="background-color: var(--brand-100); color: var(--brand-900);">
+                <span class="scale-label">100</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--brand-200); color: var(--brand-900);">
+                <span class="scale-label">200</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--brand-300); color: var(--brand-900);">
+                <span class="scale-label">300</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--brand-400);">
+                <span class="scale-label">400</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--brand-500);">
+                <span class="scale-label">500</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--brand-600);">
+                <span class="scale-label">600</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--brand-700);">
+                <span class="scale-label">700</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--brand-800);">
+                <span class="scale-label">800</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--brand-900);">
+                <span class="scale-label">900</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Icon Color -->
+          <div class="component-demo">
+            <div class="demo-title">Icon Color</div>
+            <div class="color-swatch-single">
+              <div class="color-circle" style="background: var(--icon-default);"></div>
+              <span>Icon Default (#6C7688)</span>
+            </div>
+            </div>
+          
+          <!-- Semantic Colors -->
+          <div class="component-demo">
+            <div class="demo-title">Success Scale (50-900)</div>
+            <div class="color-scale" style="grid-template-columns: repeat(10, 1fr);">
+              <div class="scale-swatch" style="background-color: var(--success-50); color: var(--success-900);">
+                <span class="scale-label">50</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--success-100); color: var(--success-900);">
+                <span class="scale-label">100</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--success-200); color: var(--success-900);">
+                <span class="scale-label">200</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--success-300); color: var(--success-900);">
+                <span class="scale-label">300</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--success-400);">
+                <span class="scale-label">400</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--success-500);">
+                <span class="scale-label">500</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--success-600);">
+                <span class="scale-label">600</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--success-700);">
+                <span class="scale-label">700</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--success-800);">
+                <span class="scale-label">800</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--success-900);">
+                <span class="scale-label">900</span>
+              </div>
+        </div>
+      </div>
+      
+          <div class="component-demo">
+            <div class="demo-title">Attention Scale (50-900)</div>
+            <div class="color-scale" style="grid-template-columns: repeat(10, 1fr);">
+              <div class="scale-swatch" style="background-color: var(--attention-50); color: var(--attention-900);">
+                <span class="scale-label">50</span>
+          </div>
+              <div class="scale-swatch" style="background-color: var(--attention-100); color: var(--attention-900);">
+                <span class="scale-label">100</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--attention-200); color: var(--attention-900);">
+                <span class="scale-label">200</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--attention-300); color: var(--attention-900);">
+                <span class="scale-label">300</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--attention-400);">
+                <span class="scale-label">400</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--attention-500);">
+                <span class="scale-label">500</span>
+                </div>
+              <div class="scale-swatch" style="background-color: var(--attention-600);">
+                <span class="scale-label">600</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--attention-700);">
+                <span class="scale-label">700</span>
+                </div>
+              <div class="scale-swatch" style="background-color: var(--attention-800);">
+                <span class="scale-label">800</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--attention-900);">
+                <span class="scale-label">900</span>
+              </div>
+      </div>
+    </div>
+    
+          <div class="component-demo">
+            <div class="demo-title">Critical Scale (50-900)</div>
+            <div class="color-scale" style="grid-template-columns: repeat(10, 1fr);">
+              <div class="scale-swatch" style="background-color: var(--critical-50); color: var(--critical-900);">
+                <span class="scale-label">50</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--critical-100); color: var(--critical-900);">
+                <span class="scale-label">100</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--critical-200); color: var(--critical-900);">
+                <span class="scale-label">200</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--critical-300); color: var(--critical-900);">
+                <span class="scale-label">300</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--critical-400);">
+                <span class="scale-label">400</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--critical-500);">
+                <span class="scale-label">500</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--critical-600);">
+                <span class="scale-label">600</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--critical-700);">
+                <span class="scale-label">700</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--critical-800);">
+                <span class="scale-label">800</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--critical-900);">
+                <span class="scale-label">900</span>
+              </div>
+            </div>
+    </div>
+   
+          <div class="component-demo">
+            <div class="demo-title">Info Scale (50-900)</div>
+            <div class="color-scale" style="grid-template-columns: repeat(10, 1fr);">
+              <div class="scale-swatch" style="background-color: var(--info-50); color: var(--info-900);">
+                <span class="scale-label">50</span>
+          </div>
+              <div class="scale-swatch" style="background-color: var(--info-100); color: var(--info-900);">
+                <span class="scale-label">100</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--info-200); color: var(--info-900);">
+                <span class="scale-label">200</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--info-300); color: var(--info-900);">
+                <span class="scale-label">300</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--info-400);">
+                <span class="scale-label">400</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--info-500);">
+                <span class="scale-label">500</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--info-600);">
+                <span class="scale-label">600</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--info-700);">
+                <span class="scale-label">700</span>
+              </div>
+              <div class="scale-swatch" style="background-color: var(--info-800);">
+                <span class="scale-label">800</span>
+                </div>
+              <div class="scale-swatch" style="background-color: var(--info-900);">
+                <span class="scale-label">900</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Buttons Section -->
+        <div class="showcase-section">
+          <h3 class="showcase-title">Buttons</h3>
+          <p class="showcase-description">Button components with precise sizing and spacing</p>
+          
+          <div class="component-demo">
+            <div class="demo-title">Button Sizes</div>
+            <div class="button-sizes-demo">
+              <div class="button-size-example">
+                <button class="btn-refined btn-refined-small btn-refined-primary">Small Button</button>
+                <div class="example-meta">Small • 24px height • 4px/8px padding • 4px gap</div>
+          </div>
+              <div class="button-size-example">
+                <button class="btn-refined btn-refined-medium btn-refined-primary">Medium Button</button>
+                <div class="example-meta">Medium • 28px height • 4px/8px padding • 6px gap</div>
+          </div>
+              <div class="button-size-example">
+                <button class="btn-refined btn-refined-large btn-refined-primary">Large Button</button>
+                <div class="example-meta">Large • 40px height • 8px/16px padding • 8px gap</div>
+          </div>
+            </div>
+          </div>
+
+          <div class="component-demo">
+            <div class="demo-title">Button Variants (Medium Size)</div>
+            <div class="button-variants-demo">
+              <div class="button-variant-example">
+                <button class="btn-refined btn-refined-medium btn-refined-primary">Primary</button>
+                <div class="example-meta">Primary • #675DFF background • #675DFF border</div>
+              </div>
+              <div class="button-variant-example">
+                <button class="btn-refined btn-refined-medium btn-refined-secondary">Secondary</button>
+                <div class="example-meta">Secondary • #FFF background • #D8DEE4 border</div>
+              </div>
+              <div class="button-variant-example">
+                <button class="btn-refined btn-refined-medium btn-refined-destructive">Destructive</button>
+                <div class="example-meta">Destructive • #E61947 background • #E61947 border</div>
+              </div>
+              <div class="button-variant-example">
+                <button class="btn-refined btn-refined-medium btn-refined-primary" disabled>Disabled</button>
+                <div class="example-meta">Disabled • 50% opacity</div>
+              </div>
+          </div>
+        </div>
+      </div>
+      
+        <!-- Form Components Section -->
+        <div class="showcase-section">
+          <h3 class="showcase-title">Form Components</h3>
+          <p class="showcase-description">Input fields, selects, and form controls</p>
+          
+          <div class="component-demo">
+            <div class="demo-title">Input Fields</div>
+            <div class="grid grid-2 gap-md">
+              <div class="form-group">
+                <label class="form-label">Text Input</label>
+                <input type="text" class="form-input" placeholder="Enter text...">
+      </div>
+              <div class="form-group">
+                <label class="form-label">Email Input</label>
+                <input type="email" class="form-input" placeholder="Enter email...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Select</label>
+                <select class="form-select">
+                  <option>Choose option...</option>
+                  <option>Option 1</option>
+                  <option>Option 2</option>
+                </select>
+                </div>
+              <div class="form-group">
+                <label class="form-label">Textarea</label>
+                <textarea class="form-textarea" placeholder="Enter description..."></textarea>
+              </div>
+    </div>
+  </div>
+
+          <div class="component-demo">
+            <div class="demo-title">Checkboxes & Radio</div>
+            <div class="flex gap-lg">
+              <div>
+                <label class="form-checkbox">
+                  <input type="checkbox">
+                  <span class="checkmark"></span>
+                  Checkbox option
+                </label>
+              </div>
+              <div>
+                <label class="form-radio">
+                  <input type="radio" name="radio-demo">
+                  <span class="radiomark"></span>
+                  Radio option
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+        
+      </section>
+    </main>
+  </div>
+
+  <script>
+
+    // Add slide-in animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+
+    // Navigation functionality
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    // Smooth scrolling for navigation links
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const targetSection = document.getElementById(targetId);
+        
+        if (targetSection) {
+          targetSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+          
+          // Update active nav link
+          navLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+        }
+      });
+    });
+
+    // Update active nav link on scroll
+    window.addEventListener('scroll', () => {
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    console.log('🎨 Combined Template & Components Showcase ready!');
+  </script>
+</body>
+</html>
+
+
+
+

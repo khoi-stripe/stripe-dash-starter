@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StripeModal Component - Demo & Examples</title>
+    
+    <!-- Include design system styles -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/typography.css">
+    <link rel="stylesheet" href="../css/components.css">
+    
+    <style>
+        body {
+            padding: 40px;
+            background: var(--neutral-25);
+            min-height: 100vh;
+        }
+        
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .demo-header {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--neutral-200);
+        }
+        
+        .demo-section {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--neutral-100);
+        }
+        
+        .demo-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .demo-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .demo-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 32px;
+            padding: 0 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1px solid var(--neutral-300);
+            background: white;
+            color: var(--neutral-700);
+            text-decoration: none;
+        }
+        
+        .demo-btn:hover {
+            background: var(--neutral-50);
+            border-color: var(--neutral-400);
+        }
+        
+        .demo-btn-primary {
+            background: var(--brand-600);
+            color: white;
+            border-color: var(--brand-600);
+        }
+        
+        .demo-btn-primary:hover {
+            background: var(--brand-700);
+            border-color: var(--brand-700);
+        }
+        
+        .demo-btn-destructive {
+            background: var(--red-600);
+            color: white;
+            border-color: var(--red-600);
+        }
+        
+        .demo-btn-destructive:hover {
+            background: var(--red-700);
+            border-color: var(--red-700);
+        }
+        
+        .code-block {
+            background: var(--neutral-50);
+            border: 1px solid var(--neutral-200);
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 12px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        
+        .feature-card {
+            padding: 16px;
+            background: var(--neutral-25);
+            border-radius: 8px;
+            border: 1px solid var(--neutral-200);
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--neutral-900);
+        }
+        
+        .feature-desc {
+            font-size: 13px;
+            color: var(--neutral-600);
+            line-height: 1.4;
+        }
+
+        .form-example {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-label {
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--neutral-700);
+        }
+
+        .form-input {
+            padding: 8px 12px;
+            border: 1px solid var(--neutral-300);
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.15s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--brand-500);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-textarea {
+            padding: 8px 12px;
+            border: 1px solid var(--neutral-300);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+            transition: border-color 0.15s ease;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--brand-500);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <!-- Header -->
+        <div class="demo-header">
+            <h1>StripeModal Component</h1>
+            <p>A completely self-contained modal component with inline CSS, smooth animations, and flexible configuration options. Perfect for rapid prototyping and consistent modal experiences.</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-title">🎨 Self-Contained</div>
+                    <div class="feature-desc">All CSS injected inline - no external stylesheets needed</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">⚡ Multiple Variants</div>
+                    <div class="feature-desc">Basic, confirmation, form, and custom modal types</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">🎯 Accessibility</div>
+                    <div class="feature-desc">Focus management, keyboard navigation, and ARIA support</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">📱 Responsive</div>
+                    <div class="feature-desc">Adapts beautifully to mobile and desktop screens</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Basic Modal -->
+        <div class="demo-section">
+            <h2>Basic Modal</h2>
+            <p>Simple modal with title, content, and customizable actions.</p>
+            <div class="demo-buttons">
+                <button class="demo-btn-primary" onclick="showBasicModal()">Show Basic Modal</button>
+                <button class="demo-btn" onclick="showLargeModal()">Large Modal</button>
+                <button class="demo-btn" onclick="showNoCloseModal()">Non-Closable</button>
+            </div>
+            <div class="code-block">const modal = new StripeModal({
+  title: 'Basic Modal',
+  content: '&lt;p&gt;This is a basic modal with standard functionality.&lt;/p&gt;',
+  actions: [
+    { text: 'Cancel', variant: 'secondary', action: () => modal.hide() },
+    { text: 'Save', variant: 'primary', action: () => console.log('Saved!') }
+  ]
+});
+modal.show();</div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div class="demo-section">
+            <h2>Confirmation Modal</h2>
+            <p>Centered confirmation dialogs for important actions.</p>
+            <div class="demo-buttons">
+                <button class="demo-btn-destructive" onclick="showDeleteConfirmation()">Delete Item</button>
+                <button class="demo-btn" onclick="showSaveConfirmation()">Save Changes</button>
+                <button class="demo-btn" onclick="showQuickConfirm()">Quick Confirm</button>
+            </div>
+            <div class="code-block">const modal = StripeModal.confirm({
+  title: 'Delete Item',
+  message: 'Are you sure you want to delete this item? This action cannot be undone.',
+  destructive: true,
+  confirmText: 'Delete',
+  cancelText: 'Cancel',
+  onConfirm: () => console.log('Item deleted!'),
+  onCancel: () => console.log('Cancelled')
+});
+modal.show();</div>
+        </div>
+
+        <!-- Form Modal -->
+        <div class="demo-section">
+            <h2>Form Modal</h2>
+            <p>Perfect for collecting user input with proper form styling.</p>
+            <div class="demo-buttons">
+                <button class="demo-btn-primary" onclick="showFormModal()">Add User</button>
+                <button class="demo-btn" onclick="showFeedbackModal()">Send Feedback</button>
+            </div>
+            <div class="code-block">const modal = new StripeModal({
+  title: 'Add New User',
+  variant: 'form',
+  content: `&lt;form&gt;...&lt;/form&gt;`,
+  actions: [
+    { text: 'Cancel', variant: 'secondary', action: () => modal.hide() },
+    { text: 'Add User', variant: 'primary', action: () => submitForm() }
+  ]
+});
+modal.show();</div>
+        </div>
+
+        <!-- Alert Modal -->
+        <div class="demo-section">
+            <h2>Alert Modal</h2>
+            <p>Simple alert dialogs for notifications and messages.</p>
+            <div class="demo-buttons">
+                <button class="demo-btn" onclick="showSuccessAlert()">Success Alert</button>
+                <button class="demo-btn" onclick="showErrorAlert()">Error Alert</button>
+                <button class="demo-btn" onclick="showInfoAlert()">Info Alert</button>
+            </div>
+            <div class="code-block">const modal = StripeModal.alert({
+  title: 'Success!',
+  message: 'Your changes have been saved successfully.',
+  buttonText: 'Got it',
+  onOK: () => console.log('Alert dismissed')
+});
+modal.show();</div>
+        </div>
+
+        <!-- Custom Modal -->
+        <div class="demo-section">
+            <h2>Custom Modal</h2>
+            <p>Fully customizable modal with minimal default styling.</p>
+            <div class="demo-buttons">
+                <button class="demo-btn" onclick="showCustomModal()">Custom Layout</button>
+                <button class="demo-btn" onclick="showImageModal()">Image Gallery</button>
+            </div>
+            <div class="code-block">const modal = new StripeModal({
+  variant: 'custom',
+  size: 'large',
+  content: `&lt;div style="padding: 40px; text-align: center;"&gt;
+    &lt;h2&gt;Custom Modal&lt;/h2&gt;
+    &lt;p&gt;Complete control over layout and styling.&lt;/p&gt;
+  &lt;/div&gt;`,
+  closable: true
+});
+modal.show();</div>
+        </div>
+
+        <!-- Advanced Features -->
+        <div class="demo-section">
+            <h2>Advanced Features</h2>
+            <p>Showcase of advanced modal capabilities and customization options.</p>
+            <div class="demo-buttons">
+                <button class="demo-btn" onclick="showScrollableModal()">Scrollable Content</button>
+                <button class="demo-btn" onclick="showDynamicModal()">Dynamic Content</button>
+                <button class="demo-btn" onclick="showChainedModals()">Chained Modals</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include StripeModal Component -->
+    <script src="../js/components/stripe-modal.js"></script>
+
+    <script>
+        // Basic Modal Examples
+        function showBasicModal() {
+            const modal = new StripeModal({
+                title: 'Basic Modal',
+                content: `
+                    <p>This is a basic modal with standard functionality. It includes a title, content area, and customizable action buttons.</p>
+                    <p>The modal can be closed by clicking the X button, pressing Escape, or clicking outside the modal area.</p>
+                `,
+                actions: [
+                    { text: 'Cancel', variant: 'secondary', action: () => modal.hide() },
+                    { text: 'Save Changes', variant: 'primary', action: () => {
+                        console.log('Changes saved!');
+                        modal.hide();
+                    }}
+                ]
+            });
+            modal.show();
+        }
+
+        function showLargeModal() {
+            const modal = new StripeModal({
+                title: 'Large Modal Example',
+                size: 'large',
+                content: `
+                    <h3>This is a large modal</h3>
+                    <p>Large modals are perfect for more complex content that needs extra space. They can contain forms, tables, or detailed information.</p>
+                    <div style="background: var(--neutral-50); padding: 16px; border-radius: 8px; margin: 16px 0;">
+                        <strong>Pro tip:</strong> Use larger modals sparingly to avoid overwhelming users.
+                    </div>
+                    <p>The modal system automatically handles focus management and keyboard navigation for accessibility.</p>
+                `,
+                actions: [
+                    { text: 'Close', variant: 'secondary', action: () => modal.hide() }
+                ]
+            });
+            modal.show();
+        }
+
+        function showNoCloseModal() {
+            const modal = new StripeModal({
+                title: 'Non-Closable Modal',
+                content: `
+                    <p>This modal cannot be closed by clicking outside or pressing Escape. You must use one of the action buttons.</p>
+                    <p>This is useful for critical actions that require user confirmation.</p>
+                `,
+                closable: false,
+                closeOnBackdrop: false,
+                closeOnEscape: false,
+                actions: [
+                    { text: 'I Understand', variant: 'primary', action: () => modal.hide() }
+                ]
+            });
+            modal.show();
+        }
+
+        // Confirmation Modal Examples
+        function showDeleteConfirmation() {
+            const modal = StripeModal.confirm({
+                title: 'Delete Item',
+                message: 'Are you sure you want to delete this item? This action cannot be undone and all associated data will be permanently removed.',
+                destructive: true,
+                confirmText: 'Delete',
+                cancelText: 'Cancel',
+                onConfirm: () => {
+                    console.log('Item deleted!');
+                    // Show success message
+                    setTimeout(() => {
+                        StripeModal.alert({
+                            title: 'Deleted',
+                            message: 'The item has been successfully deleted.',
+                            buttonText: 'OK'
+                        }).show();
+                    }, 200);
+                },
+                onCancel: () => console.log('Deletion cancelled')
+            });
+            modal.show();
+        }
+
+        function showSaveConfirmation() {
+            const modal = StripeModal.confirm({
+                title: 'Save Changes',
+                message: 'Do you want to save your changes before leaving this page?',
+                confirmText: 'Save',
+                cancelText: 'Discard',
+                onConfirm: () => console.log('Changes saved!'),
+                onCancel: () => console.log('Changes discarded')
+            });
+            modal.show();
+        }
+
+        function showQuickConfirm() {
+            const modal = StripeModal.confirm({
+                title: 'Quick Confirmation',
+                message: 'This is a quick confirmation dialog.',
+                size: 'small',
+                onConfirm: () => console.log('Confirmed!')
+            });
+            modal.show();
+        }
+
+        // Form Modal Examples
+        function showFormModal() {
+            const modal = new StripeModal({
+                title: 'Add New User',
+                variant: 'form',
+                size: 'medium',
+                content: `
+                    <form class="form-example" id="userForm">
+                        <div class="form-group">
+                            <label class="form-label" for="firstName">First Name</label>
+                            <input class="form-input" type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lastName">Last Name</label>
+                            <input class="form-input" type="text" id="lastName" name="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email</label>
+                            <input class="form-input" type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="role">Role</label>
+                            <select class="form-input" id="role" name="role">
+                                <option value="user">User</option>
+                                <option value="admin">Admin</option>
+                                <option value="moderator">Moderator</option>
+                            </select>
+                        </div>
+                    </form>
+                `,
+                actions: [
+                    { text: 'Cancel', variant: 'secondary', action: () => modal.hide() },
+                    { text: 'Add User', variant: 'primary', action: () => {
+                        const form = document.getElementById('userForm');
+                        const formData = new FormData(form);
+                        console.log('User data:', Object.fromEntries(formData));
+                        modal.hide();
+                    }}
+                ]
+            });
+            modal.show();
+        }
+
+        function showFeedbackModal() {
+            const modal = new StripeModal({
+                title: 'Send Feedback',
+                variant: 'form',
+                content: `
+                    <form class="form-example" id="feedbackForm">
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Subject</label>
+                            <input class="form-input" type="text" id="subject" name="subject" placeholder="Brief description of your feedback">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="message">Message</label>
+                            <textarea class="form-textarea" id="message" name="message" placeholder="Please provide detailed feedback..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="rating">Rating</label>
+                            <select class="form-input" id="rating" name="rating">
+                                <option value="">Select a rating</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                                <option value="4">⭐⭐⭐⭐ Good</option>
+                                <option value="3">⭐⭐⭐ Average</option>
+                                <option value="2">⭐⭐ Poor</option>
+                                <option value="1">⭐ Very Poor</option>
+                            </select>
+                        </div>
+                    </form>
+                `,
+                actions: [
+                    { text: 'Cancel', variant: 'secondary', action: () => modal.hide() },
+                    { text: 'Send Feedback', variant: 'primary', action: () => {
+                        console.log('Feedback submitted!');
+                        modal.hide();
+                    }}
+                ]
+            });
+            modal.show();
+        }
+
+        // Alert Modal Examples
+        function showSuccessAlert() {
+            const modal = StripeModal.alert({
+                title: 'Success!',
+                message: 'Your changes have been saved successfully. All data has been updated and is now live.',
+                buttonText: 'Great!',
+                onOK: () => console.log('Success alert dismissed')
+            });
+            modal.show();
+        }
+
+        function showErrorAlert() {
+            const modal = StripeModal.alert({
+                title: 'Error Occurred',
+                message: 'Something went wrong while processing your request. Please try again or contact support if the problem persists.',
+                buttonText: 'Try Again',
+                onOK: () => console.log('Error alert dismissed')
+            });
+            modal.show();
+        }
+
+        function showInfoAlert() {
+            const modal = StripeModal.alert({
+                title: 'Information',
+                message: 'This feature will be available in the next update. Stay tuned for more exciting improvements!',
+                buttonText: 'Got it',
+                onOK: () => console.log('Info alert dismissed')
+            });
+            modal.show();
+        }
+
+        // Custom Modal Examples
+        function showCustomModal() {
+            const modal = new StripeModal({
+                variant: 'custom',
+                size: 'large',
+                content: `
+                    <div style="padding: 40px; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px 12px 0 0;">
+                        <h2 style="margin: 0 0 16px 0; font-size: 28px;">Custom Modal</h2>
+                        <p style="margin: 0; opacity: 0.9;">Complete control over layout and styling.</p>
+                    </div>
+                    <div style="padding: 32px;">
+                        <h3>Unlimited Possibilities</h3>
+                        <p>With the custom variant, you have complete control over the modal's appearance and behavior. Create unique experiences tailored to your needs.</p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0;">
+                            <div style="padding: 16px; background: var(--neutral-50); border-radius: 8px;">
+                                <strong>Flexible Layout</strong><br>
+                                <small>Design any layout you need</small>
+                            </div>
+                            <div style="padding: 16px; background: var(--brand-50); border-radius: 8px;">
+                                <strong>Custom Styling</strong><br>
+                                <small>Apply your own CSS and branding</small>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 32px;">
+                            <button onclick="modal.hide()" style="background: var(--brand-600); color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer;">Close Modal</button>
+                        </div>
+                    </div>
+                `,
+                closable: true
+            });
+            modal.show();
+        }
+
+        function showImageModal() {
+            const modal = new StripeModal({
+                variant: 'custom',
+                size: 'xlarge',
+                content: `
+                    <div style="position: relative;">
+                        <div style="padding: 20px; text-align: center; border-bottom: 1px solid var(--neutral-200);">
+                            <h3 style="margin: 0;">Image Gallery</h3>
+                        </div>
+                        <div style="padding: 32px; text-align: center;">
+                            <div style="width: 300px; height: 200px; background: linear-gradient(45deg, #f0f2f5, #e4e7eb); border-radius: 8px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: var(--neutral-500);">
+                                📷 Sample Image
+                            </div>
+                            <h4>Beautiful Landscape</h4>
+                            <p>This is a sample image in a custom modal layout. Perfect for galleries, previews, or any visual content.</p>
+                            <div style="display: flex; gap: 12px; justify-content: center; margin-top: 24px;">
+                                <button onclick="console.log('Previous image')" style="padding: 8px 16px; background: var(--neutral-100); border: 1px solid var(--neutral-300); border-radius: 6px; cursor: pointer;">← Previous</button>
+                                <button onclick="console.log('Next image')" style="padding: 8px 16px; background: var(--neutral-100); border: 1px solid var(--neutral-300); border-radius: 6px; cursor: pointer;">Next →</button>
+                            </div>
+                        </div>
+                        <button onclick="modal.hide()" style="position: absolute; top: 16px; right: 16px; background: rgba(0,0,0,0.5); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">×</button>
+                    </div>
+                `,
+                closable: false,
+                closeOnBackdrop: true
+            });
+            modal.show();
+        }
+
+        // Advanced Examples
+        function showScrollableModal() {
+            const longContent = Array.from({length: 50}, (_, i) => 
+                `<p>This is paragraph ${i + 1} of scrollable content. The modal automatically handles overflow with custom scrollbars that match the design system.</p>`
+            ).join('');
+
+            const modal = new StripeModal({
+                title: 'Scrollable Content',
+                content: `
+                    <p><strong>This modal contains a lot of content that requires scrolling.</strong></p>
+                    ${longContent}
+                    <p><strong>End of scrollable content.</strong></p>
+                `,
+                actions: [
+                    { text: 'Close', variant: 'secondary', action: () => modal.hide() }
+                ]
+            });
+            modal.show();
+        }
+
+        function showDynamicModal() {
+            let counter = 0;
+            const modal = new StripeModal({
+                title: 'Dynamic Content',
+                content: `
+                    <p>This modal demonstrates dynamic content updates.</p>
+                    <div style="text-align: center; padding: 20px; background: var(--neutral-50); border-radius: 8px; margin: 16px 0;">
+                        <div style="font-size: 24px; font-weight: bold; color: var(--brand-600);" id="counter">0</div>
+                        <div>Click count</div>
+                    </div>
+                    <p>The content can be updated without closing the modal.</p>
+                `,
+                actions: [
+                    { text: 'Increment', variant: 'primary', action: () => {
+                        counter++;
+                        document.getElementById('counter').textContent = counter;
+                        if (counter === 5) {
+                            modal.updateTitle('🎉 You reached 5 clicks!');
+                        }
+                    }},
+                    { text: 'Reset', variant: 'secondary', action: () => {
+                        counter = 0;
+                        document.getElementById('counter').textContent = counter;
+                        modal.updateTitle('Dynamic Content');
+                    }},
+                    { text: 'Close', variant: 'secondary', action: () => modal.hide() }
+                ]
+            });
+            modal.show();
+        }
+
+        function showChainedModals() {
+            const modal1 = new StripeModal({
+                title: 'Step 1 of 3',
+                content: '<p>This is the first modal in a chain. Click Next to continue to the next step.</p>',
+                actions: [
+                    { text: 'Cancel', variant: 'secondary', action: () => modal1.hide() },
+                    { text: 'Next', variant: 'primary', action: () => {
+                        modal1.hide();
+                        setTimeout(() => {
+                            const modal2 = new StripeModal({
+                                title: 'Step 2 of 3',
+                                content: '<p>This is the second modal. You can chain modals together for multi-step processes.</p>',
+                                actions: [
+                                    { text: 'Back', variant: 'secondary', action: () => {
+                                        modal2.hide();
+                                        setTimeout(() => modal1.show(), 200);
+                                    }},
+                                    { text: 'Next', variant: 'primary', action: () => {
+                                        modal2.hide();
+                                        setTimeout(() => {
+                                            const modal3 = StripeModal.alert({
+                                                title: 'Complete!',
+                                                message: 'You\'ve successfully completed all steps in the chain.',
+                                                buttonText: 'Finish'
+                                            });
+                                            modal3.show();
+                                        }, 200);
+                                    }}
+                                ]
+                            });
+                            modal2.show();
+                        }, 200);
+                    }}
+                ]
+            });
+            modal1.show();
+        }
+    </script>
+</body>
+</html>
